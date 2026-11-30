@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 """Handler configurations for all database types.
 
@@ -82,6 +82,7 @@ QUERY_BUILDERS: Dict[str, Callable[[float, float], str]] = {
     ),
 }
 
+
 HEADER_WRITERS: Dict[str, Callable[[], str]] = {
     "1": cache_sqlite_kml_header,
     "2": cache_encb_wifi_kml_header,
@@ -91,23 +92,24 @@ HEADER_WRITERS: Dict[str, Callable[[], str]] = {
     "6": local_vehicle_loc_kml_header,
 }
 
+
 ROW_EXTRACTORS: Dict[str, Callable[[pd.Series], Dict[str, Any]]] = {
     "1": lambda row: {
-        "record": row["record_number"],
-        "Z_PK": row["z_pk"],
-        "utc_time": row["timestamp_utc"],
-        "local_time": row["timestamp_local"],
-        "latitude": row["latitude"],
-        "longitude": row["longitude"],
-        "gps_merged": row["gps_merged"],
-        "speed_meters_per_sec": row["speed_meters_sec"],
-        "speed_mph": row["speed_mph"],
-        "course": row["course"],
-        "horiz_acc_meters": row["horiz_accuracy_meters"],
-        "horiz_acc_feet": row["horiz_accuracy_feet"],
-        "vert_acc_meters": row["vertical_accuracy_meters"],
-        "vert_acc_feet": row["vertical_accuracy_feet"],
-        "data_source": row["data_source"],
+        "RecordNumber": row["RecordNumber"],
+        "ZPk": row["ZPk"],
+        "TimestampUtc": row["TimestampUtc"],
+        "TimestampLocal": row["TimestampLocal"],
+        "Latitude": row["Latitude"],
+        "Longitude": row["Longitude"],
+        "GpsMerged": row["GpsMerged"],
+        "SpeedMetersPerSec": row["SpeedMetersPerSec"],
+        "SpeedMph": row["SpeedMph"],
+        "Course": row["Course"],
+        "HorizAccuracyInMeters": row["HorizAccuracyInMeters"],
+        "HorizAccuracyInFeet": row["HorizAccuracyInFeet"],
+        "VerticalAccuracyInMeters": row["VerticalAccuracyInMeters"],
+        "VerticalAccuracyInFeet": row["VerticalAccuracyInFeet"],
+        "DataSource": row["DataSource"],
     },
     "2": lambda row: {
         "record": row["record_number"],
@@ -180,22 +182,23 @@ ROW_EXTRACTORS: Dict[str, Callable[[pd.Series], Dict[str, Any]]] = {
     },
 }
 
+
 BODY_WRITERS: Dict[str, Callable[[Dict[str, Any]], str]] = {
     "1": lambda data: cache_sqlite_kml_body(
-        record=data["record"],
-        local_time=data["local_time"],
-        latitude=data["latitude"],
-        longitude=data["longitude"],
-        gps_merged=data["gps_merged"],
-        course=data["course"],
-        horiz_acc_meters=data["horiz_acc_meters"],
-        utc_time=data["utc_time"],
-        speed_meters_per_sec=data["speed_meters_per_sec"],
-        speed_mph=data["speed_mph"],
-        horiz_acc_feet=data["horiz_acc_feet"],
-        vert_acc_meters=data["vert_acc_meters"],
-        vert_acc_feet=data["vert_acc_feet"],
-        data_source=data["data_source"],
+        record=data["RecordNumber"],
+        local_time=data["TimestampLocal"],
+        latitude=data["Latitude"],
+        longitude=data["Longitude"],
+        gps_merged=data["GpsMerged"],
+        course=data["Course"],
+        horiz_acc_meters=data["HorizAccuracyInMeters"],
+        utc_time=data["TimestampUtc"],
+        speed_meters_per_sec=data["SpeedMetersPerSec"],
+        speed_mph=data["SpeedMph"],
+        horiz_acc_feet=data["HorizAccuracyInFeet"],
+        vert_acc_meters=data["VerticalAccuracyInMeters"],
+        vert_acc_feet=data["VerticalAccuracyInFeet"],
+        data_source=data["DataSource"],
     ),
 
     "2": lambda data: cache_encb_wifi_kml_body(
@@ -271,16 +274,18 @@ BODY_WRITERS: Dict[str, Callable[[Dict[str, Any]], str]] = {
     ),
 }
 
+
 VALID_DB_TYPES = ("1", "2", "3", "4", "5", "6")
+
 
 def get_handlers(db_type: str) -> Dict[str, Callable]:
     """Get all handlers for a given db_type.
 
     Args:
-        db_type: Database type identifier ("1" through "6")
+        db_type: Database type identifier ('1' through '6')
 
     Returns:
-        Dictionary with keys: "query", "header", "row", "body"
+        Dictionary with keys: 'query', 'header', 'row', and 'body'
 
     Raises:
         KeyError: If db_type is not supported
@@ -303,7 +308,7 @@ def validate_all_handlers_exist() -> None:
     """Validate that all handlers are properly registered.
 
     Call this once at startup during development to catch missing
-    registrations early (e.g., forgot to add db_type "7").
+    registrations early (e.g., forgot to add db_type '7').
 
     Raises:
         AssertionError: If any db_type is missing handlers

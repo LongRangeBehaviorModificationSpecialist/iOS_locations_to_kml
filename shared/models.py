@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 """Shared data models for the cache conversion tool."""
 
@@ -25,13 +25,13 @@ class ConversionArgs:
         end_time: (Required) End timestamp for time-range filtering (original
             string)
         file_time: Timestamp to apply to output file metadata
-        db_type: Database type identifier ("1" through "6")
-        tz_code: Timezone code (e.g., "UTC", "America/New_York")
+        db_type: Database type identifier ('1' through '6')
+        tz_code: Timezone code (e.g., 'UTC', 'America/New_York')
         start_time_apple: Converted Apple Absolute Time for start (float
             seconds)
         end_time_apple: (Required) Converted Apple Absolute Time for end
             (float seconds)
-        base_filename: Base name for output files (default: "results")
+        base_filename: Base name for output files (default: 'results')
         run_timestamp: Captured timestamp at startup for consistent naming
     """
     python_file: str
@@ -51,6 +51,7 @@ class ConversionArgs:
     # Optional customization
     base_name: str = "results"
     run_timestamp: str = ""
+
 
     def __post_init__(self) -> None:
         """Validate arguments after initialization.
@@ -77,7 +78,7 @@ class ConversionArgs:
                 raise ValueError(
                     f"start_time value ({self.start_time}) must be before "
                     f"end_time value ({self.end_time}). Got {self.start_time} "
-                    f" ->  {self.end_time}"
+                    f" =>  {self.end_time}"
                 )
 
         # --- Source File Validation ---
@@ -91,7 +92,7 @@ class ConversionArgs:
             raise PermissionError(f"Cannot write to destination: {self.dest}")
         except OSError as e:
             raise OSError(
-                f"Invalid destination directory: '{self.dest}' -> {e}"
+                f"Invalid destination directory: '{self.dest}' => {e}"
             )
 
         # --- db_type Validation ---
@@ -101,45 +102,54 @@ class ConversionArgs:
                 f"The value must be one of: 1, 2, 3, 4, 5, 6"
             )
 
+
     @property
     def source_path(self) -> Path:
         """Return source as Path object for convenient file operations."""
         return Path(self.source)
+
 
     @property
     def dest_path(self) -> Path:
         """Return destination directory as Path object."""
         return Path(self.dest)
 
+
     @property
     def timestamp(self) -> str:
         """Return timestamp (use captured value or generate fresh)."""
         return self.run_timestamp or datetime.now().strftime("%Y-%m-%d_%H%M%S")
+
 
     @property
     def base_filename(self) -> str:
         """Generate base filename WITHOUT extension."""
         return f"{self.timestamp}_{self.base_name}"
 
+
     @property
     def kml_filename(self) -> str:
         """KML output filename with extension."""
         return f"{self.base_filename}.kml"
+
 
     @property
     def csv_filename(self) -> str:
         """CSV output filename with extension."""
         return f"{self.base_filename}.csv"
 
+
     @property
     def kml_file_path(self) -> Path:
         """Full path to KML output file."""
         return Path(self.dest) / self.kml_filename
 
+
     @property
     def csv_file_path(self) -> Path:
         """Full path to CSV output file (same as KML but .csv extension)."""
         return Path(self.dest) / self.csv_filename
+
 
     @property
     def time_range_description(self) -> str:
@@ -149,6 +159,7 @@ class ConversionArgs:
         else:
             return f"From beginning until {self.end_time}"
 
+
     @property
     def has_time_filter(self) -> bool:
         """True if both start and end times were provided."""
@@ -157,10 +168,12 @@ class ConversionArgs:
             self.start_time_apple > 0 and self.end_time_apple > 0
         )
 
+
     def to_dict(self) -> dict:
         """Convert to dictionary (useful for logging/serialization)."""
         import dataclasses
         return dataclasses.asdict(self)
+
 
     def __str__(self) -> str:
         """Readable string representation for debugging/logging."""

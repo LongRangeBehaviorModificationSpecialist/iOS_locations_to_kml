@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 import sys
 import os
@@ -35,8 +35,14 @@ if fields_with_defaults:
             first_default_idx = idx
             break
 
-    print(f"\n⚠️  First default found at position {first_default_idx}: '{fields_with_defaults[0]}'")
-    print(f"   Any non-default fields AFTER position {first_default_idx} will cause TypeError!")
+    print(
+        f"\n⚠️  First default found at position {first_default_idx}: ' "
+        f"{fields_with_defaults[0]}'"
+    )
+    print(
+        f"   Any non-default fields AFTER position {first_default_idx} "
+        "will cause TypeError!"
+    )
 
     print("\nNon-default fields that come AFTER the first default:")
     for idx, (name, _) in enumerate(ConversionArgs.__dataclass_fields__.items()):

@@ -1,60 +1,60 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 def cache_sqlite_query(
         start_time: int,
         end_time: int
 ) -> str:
-    """Adds the `start_time` and `end_time` values to the SQL query that will
+    """Adds the 'start_time' and 'end_time' values to the SQL query that will
     be run against the Cache.sqlite database file so that only records during
     the desired time frame are returned
 
-    Time stamps in this database are stored in `CF Absolute Time` a/k/a/
-    `Cocoa Core Data` time.
+    Time stamps in this database are stored in 'CF Absolute Time' a/k/a/
+    'Cocoa Core Data' time.
     """
 
     CACHE_SQLITE_QUERY = f"""
 SELECT
 
-    ROW_NUMBER() OVER() AS 'forDF',
-    ROW_NUMBER() OVER() AS 'record_number',
-    ZRTCLLOCATIONMO.Z_PK AS 'z_pk',
+    ROW_NUMBER() OVER() AS forDF,
+    ROW_NUMBER() OVER( ORDER BY ZRTCLLOCATIONMO.ZTIMESTAMP ) AS RecordNumber,
+    ZRTCLLOCATIONMO.Z_PK AS ZPk,
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'UNIXEPOCH')) AS 'timestamp_utc',
-    strftime('%Y-%m-%dT%H:%M:%S', datetime(ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'UNIXEPOCH', 'localtime')) AS 'timestamp_local',
+    strftime( '%Y-%m-%dT%H:%M:%SZ', datetime( ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'unixepoch' ) ) AS TimestampUtc,
+    strftime( '%Y-%m-%dT%H:%M:%S', datetime( ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'unixepoch', 'localtime' ) ) AS TimestampLocal,
 
-    ZRTCLLOCATIONMO.ZLATITUDE AS 'latitude',
-    ZRTCLLOCATIONMO.ZLONGITUDE AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(ZRTCLLOCATIONMO.ZLATITUDE, 6), ',', ROUND(ZRTCLLOCATIONMO.ZLONGITUDE, 6)))) AS 'gps_merged',
-
-    CASE ZRTCLLOCATIONMO.ZSPEED
-        WHEN -1.0 THEN NULL
-        ELSE ROUND(ZRTCLLOCATIONMO.ZSPEED, 6)
-    END AS 'speed_meters_sec',
+    ZRTCLLOCATIONMO.ZLATITUDE AS Latitude,
+    ZRTCLLOCATIONMO.ZLONGITUDE AS Longitude,
+    RTRIM ( LTRIM ( CONCAT ( ROUND ( ZRTCLLOCATIONMO.ZLATITUDE, 6 ), ',', ROUND ( ZRTCLLOCATIONMO.ZLONGITUDE, 6 ) ) ) ) AS GpsMerged,
 
     CASE ZRTCLLOCATIONMO.ZSPEED
         WHEN -1.0 THEN NULL
-        ELSE ROUND(ZRTCLLOCATIONMO.ZSPEED * 2.23694, 6)
-    END AS 'speed_mph',
+        ELSE ROUND ( ZRTCLLOCATIONMO.ZSPEED, 6 )
+    END AS SpeedMetersPerSec,
+
+    CASE ZRTCLLOCATIONMO.ZSPEED
+        WHEN -1.0 THEN NULL
+        ELSE ROUND ( ZRTCLLOCATIONMO.ZSPEED * 2.23694, 6 )
+    END AS SpeedMph,
 
     CASE ZRTCLLOCATIONMO.ZCOURSE
         WHEN -1.0 THEN NULL
         ELSE ZRTCLLOCATIONMO.ZCOURSE
-    END AS 'course',
+    END AS Course,
 
-    ROUND(ZRTCLLOCATIONMO.ZHORIZONTALACCURACY, 6) AS 'horiz_accuracy_meters',
-    ROUND(ZRTCLLOCATIONMO.ZHORIZONTALACCURACY * 3.281, 6) AS 'horiz_accuracy_feet',
-
-    CASE ZRTCLLOCATIONMO.ZVERTICALACCURACY
-        WHEN -1.0 THEN NULL
-        ELSE ROUND(ZRTCLLOCATIONMO.ZVERTICALACCURACY, 6)
-    END AS 'vertical_accuracy_meters',
+    ROUND ( ZRTCLLOCATIONMO.ZHORIZONTALACCURACY, 6 ) AS HorizAccuracyInMeters,
+    ROUND ( ZRTCLLOCATIONMO.ZHORIZONTALACCURACY * 3.281, 6 ) AS HorizAccuracyInFeet,
 
     CASE ZRTCLLOCATIONMO.ZVERTICALACCURACY
         WHEN -1.0 THEN NULL
-        ELSE ROUND(ZRTCLLOCATIONMO.ZVERTICALACCURACY * 3.281, 6)
-    END AS 'vertical_accuracy_feet',
+        ELSE ROUND ( ZRTCLLOCATIONMO.ZVERTICALACCURACY, 6 )
+    END AS VerticalAccuracyInMeters,
 
-    'Cache.sqlite [ZRTCLLOCATIONMO(Z_PK:' || ZRTCLLOCATIONMO.Z_PK || ')]' AS 'data_source'
+    CASE ZRTCLLOCATIONMO.ZVERTICALACCURACY
+        WHEN -1.0 THEN NULL
+        ELSE ROUND ( ZRTCLLOCATIONMO.ZVERTICALACCURACY * 3.281, 6 )
+    END AS VerticalAccuracyInFeet,
+
+    'Cache.sqlite [ZRTCLLOCATIONMO(Z_PK:' || ZRTCLLOCATIONMO.Z_PK || ')]' AS DataSource
 
 FROM
     ZRTCLLOCATIONMO

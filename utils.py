@@ -1,4 +1,4 @@
-l# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 from datetime import datetime, timezone
 from rich.console import Console
@@ -99,13 +99,13 @@ class Utils:
 
     @staticmethod
     def end_program(
-        start_time: int,
-        end_time: int,
-        csv_file: str,
-        count: int,
-        kml_file: str,
-        total_time: str,
-        query_command_string: str,
+            start_time: int,
+            end_time: int,
+            csv_file: str,
+            count: int,
+            kml_file: str,
+            total_time: str,
+            query_command_string: str,
     ) -> None:
         """Function used to display overall information about the records that
         were parsed from the database and the location of the output files
@@ -118,7 +118,7 @@ class Utils:
             f"[blue]{count:,} [grey66]records from the database..."
         )
         console.print(
-            f"[magenta][{Utils.get_current_time()}][grey66] Query "
+            f"\n[magenta][{Utils.get_current_time()}][grey66] Query "
             f"command:\n\n[i][blue]{query_command_string}[/i]\n"
         )
         console.print(
@@ -186,7 +186,7 @@ class Utils:
         else:
             console.print(
                 f"[magenta][{Utils.get_current_time()}][grey66] "
-                "Exiting now..."
+                "Exiting..."
             )
             sys.exit(0)
 
@@ -230,12 +230,12 @@ class Utils:
             raise(
                 f"[magenta][{Utils.get_current_time()}][red] Failed "
                 f"to convert time '{date_string}'. Please check the "
-                f"input format -> {e}"
+                f"input format => {e}."
             )
         except Exception as e:
             raise RuntimeError(
                 f"[magenta][{Utils.get_current_time()}][red] An uncaught "
-                f"error occured -> {e}}
+                f"error occured => {e}."
             ) from e
 
 
@@ -257,7 +257,7 @@ class Utils:
         iana_name = US_TIME_ZONES.get(
             values.get("tz_code", "UTC").upper()
         )
-        
+
         # Convert the input time strings to Apple Absolute Time
         if start_time_raw:
             start_time_apple = Utils.convert_input_time_to_apple_time(
@@ -288,5 +288,4 @@ class Utils:
             )
             return conversion_args
         except (ValueError, KeyError) as e:
-            raise(f"[red]A validation error has occured -> {e}") from e
-            exit(1)
+            raise(f"[red]A validation error has occured => {str(e)}") from e

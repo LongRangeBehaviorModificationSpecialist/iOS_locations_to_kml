@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 from rich.console import Console
 from rich.prompt import Confirm
@@ -95,7 +95,8 @@ def write_cache_to_kml(args: ConversionArgs) -> None:
             # Print progress message
             console.print(
                 f"[magenta][{Utils.get_current_time()}][grey66] Processing "
-                f"Row #: [blue]{row_data['record']:04d}"
+                f"Row #: [blue]{row_data['RecordNumber']:04d} [grey66] |  "
+                f"Z_PK: [blue]{row_data['ZPk']}"
             )
 
             # Write KML body (handler-specific)

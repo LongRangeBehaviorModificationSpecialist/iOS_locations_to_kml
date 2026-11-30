@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 import argparse
 from argparse import RawDescriptionHelpFormatter
@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
         formatter_class=lambda prog: RawDescriptionHelpFormatter(
             prog, max_help_position=75
         ),
-        prog="make_kml_cli.py",
+        prog="make_kml.py",
         usage="'%(prog)s --help' for more information",
         description=(f"""
 Description:
@@ -55,14 +55,14 @@ Description:
     The databases and tables (for the 'db_type' option) with location
     information are listed below
 
-    1 = Cache.sqlite (Location History),
-    2 = cache_encryptedB.db (WiFi locations),
-    3 = cache_encryptedB.db (LTE locations),
-    4 = Cloud-V2.sqlite (Significant Locations),
-    5 = Local.sqlite (Significant Location Visits),
-    6 = Local.sqlite (Vehicle Locations),
-    7 = Local.sqlite (Locations of Interest) [*PENDING*], or
-    8 = Local.sqlite (Locations of Interest Transitions) [*PENDING*]
+    1 = Cache.sqlite (Location History, Table: 'ZRTCLLOCATIONMO'),
+    2 = cache_encryptedB.db (WiFi locations, Table: 'WifiLocation'),
+    3 = cache_encryptedB.db (LTE locations, Table: 'LteCellLocation'),
+    4 = Cloud-V2.sqlite (Significant Locations, Table: 'ZRTADDRESSMO'),
+    5 = Local.sqlite (Significant Location Visits, Table: 'ZRTLEARNEDLOCATIONOFINTERESTVISITMO'),
+    6 = Local.sqlite (Vehicle Locations, Table: 'ZRTVEHICLEEVENTHISTORYMO'),
+    7 = [*PENDING*] Local.sqlite (Locations of Interest, Table: 'ZRTLEARNEDLOCATIONOFINTERESTMO'), or
+    8 = [*PENDING*] Local.sqlite (Locations of Interest Transitions, Table: 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO')
 
     Valid options for the '--tz_code' parameter are:
 
@@ -79,8 +79,8 @@ URL:
     github.com/LongRangeBehaviorModificationSpecialist/ios_locations_to_kml
 
 Example:
-    python .\make_kml.py [-i | --interactive | None] --source <str> --dest \
-<str> [--make_csv | None] --db_type <str> --start_time <"YYYY-MM-DD HHMMSS"> \
+    python .\make_kml.py [-i|--interactive|None] --source <str> --dest \
+<str> [--make_csv|None] --db_type <str> --start_time <"YYYY-MM-DD HHMMSS"> \
 --end_time <"YYYY-MM-DD HHMMSS"> --tz_code <str>
 
 Notes:

@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 def cache_encb_lte_query(
         start_time: int,

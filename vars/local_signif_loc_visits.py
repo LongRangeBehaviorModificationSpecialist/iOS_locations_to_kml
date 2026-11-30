@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 def local_signif_loc_visits_query(
         start_time: int,

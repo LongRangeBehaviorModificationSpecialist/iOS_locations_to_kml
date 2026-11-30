@@ -1,9 +1,9 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 def cloud_v2_signif_loc_query(
         start_time: int,
         end_time: int) -> str:
-    """Adds the `start_time` and `end_time` values to the SQL query that will
+    """Adds the 'start_time' and 'end_time' values to the SQL query that will
     be run against the Cache.sqlite database file so that only records during
     the desired time frame are returned.
     """

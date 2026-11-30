@@ -1,4 +1,4 @@
-# !/usr/bin/env python3
+#!/usr/bin/env python3
 
 def local_vehicle_loc_query(
         start_time: int,

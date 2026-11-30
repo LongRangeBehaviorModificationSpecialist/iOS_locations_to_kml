@@ -83,13 +83,13 @@ class ConversionArgs:
 
         # --- Source File Validation ---
         if not Path(self.source).exists():
-            raise FileNotFoundError(f"Source file not found: {self.source}")
+            raise FileNotFoundError(f"Source file not found → {self.source}")
 
         # --- Destination Directory Validation ---
         try:
             Path(self.dest).mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            raise PermissionError(f"Cannot write to destination: {self.dest}")
+            raise PermissionError(f"Cannot write to destination → {self.dest}")
         except OSError as e:
             raise OSError(
                 f"Invalid destination directory: '{self.dest}' => {e}"

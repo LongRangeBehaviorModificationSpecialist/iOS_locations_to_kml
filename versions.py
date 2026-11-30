@@ -4,8 +4,8 @@
 
 # Single source of version info
 __author__ = "@mikespon"
-__last_updated__ = "13-Aug-2026"
-__version__ = "0.3.3"
+__last_updated__ = "30-Nov-2026"
+__version__ = "0.4.0"
 __license__ = "MIT"
 __description__ = "KML creation from iOS location data utility"
 

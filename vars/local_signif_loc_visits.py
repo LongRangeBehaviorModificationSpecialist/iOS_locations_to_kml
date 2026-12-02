@@ -5,25 +5,59 @@ def local_signif_loc_visits_query(
         end_time: int) -> str:
     LOCAL_SIG_LOC_VISITS_QUERY = f"""
 SELECT
-    ROW_NUMBER() OVER() AS 'record_number',
 
-    Z_PK AS 'z_pk',
-    ZDATAPOINTCOUNT AS 'data_point_count',
-    ZLOCATIONOFINTEREST AS 'location_of_interest_id',
+    ROW_NUMBER() OVER (
+        ORDER BY ZRTLEARNEDLOCATIONOFINTERESTVISITMO.ZCREATIONDATE
+    ) AS "record_number",
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZCREATIONDATE + 978307200, 'UNIXEPOCH')) AS 'creation_date_utc',
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZENTRYDATE + 978307200, 'UNIXEPOCH')) AS 'entry_date_utc',
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZEXITDATE + 978307200, 'UNIXEPOCH')) AS 'exit_date_utc',
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZEXPIRATIONDATE + 978307200, 'UNIXEPOCH')) AS 'expiration_date_utc',
+    Z_PK AS "z_pk",
+    ZDATAPOINTCOUNT AS "data_point_count",
+    ZLOCATIONOFINTEREST AS "location_of_interest_id",
 
-    ZLOCATIONLATITUDE AS 'latitude',
-    ZLOCATIONLONGITUDE AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(ZLOCATIONLATITUDE, 6), ',', ROUND(ZLOCATIONLONGITUDE, 6)))) AS 'gps_merged',
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZCREATIONDATE + 978307200,
+        'unixepoch'
+    ) AS "creation_date_utc",
 
-    ZLOCATIONHORIZONTALUNCERTAINTY AS 'location_horiz_uncertainty',
-    ZLOCATIONOFINTERESTCONFIDENCE AS 'location_confidence',
-    hex(ZIDENTIFIER) AS 'identifier',
-    'Local.sqlite [ZRTLEARNEDLOCATIONOFINTERESTVISITMO(Z_PK:' || Z_PK || ')]' AS 'data_source'
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZENTRYDATE + 978307200,
+        'unixepoch'
+    ) AS "entry_date_utc",
+
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZEXITDATE + 978307200,
+        'unixepoch'
+      ) AS "exit_date_utc",
+
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZEXPIRATIONDATE + 978307200,
+        'unixepoch'
+      ) AS "expiration_date_utc",
+
+    ZLOCATIONLATITUDE AS "latitude",
+    ZLOCATIONLONGITUDE AS "longitude",
+    RTRIM (
+        LTRIM (
+            CONCAT (
+                ROUND (
+                    ZLOCATIONLATITUDE, 6
+                ),
+                ',',
+                ROUND (
+                    ZLOCATIONLONGITUDE, 6
+                )
+            )
+        )
+    ) AS "gps_merged",
+
+    ZLOCATIONHORIZONTALUNCERTAINTY AS "location_horiz_uncertainty",
+    ZLOCATIONOFINTERESTCONFIDENCE AS "location_confidence",
+    hex ( ZIDENTIFIER ) AS "identifier",
+    'Local.sqlite [ZRTLEARNEDLOCATIONOFINTERESTVISITMO(Z_PK:' || Z_PK || ')]' AS "data_source"
 
 FROM
     ZRTLEARNEDLOCATIONOFINTERESTVISITMO

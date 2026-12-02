@@ -10,27 +10,51 @@ def cloud_v2_signif_loc_query(
 
     CLOUDV2_SIG_LOC_QUERY = f"""
 SELECT
-    ROW_NUMBER() OVER() AS 'record_number',
 
-    ZRTADDRESSMO.Z_PK AS 'z_pk',
+    ROW_NUMBER() OVER (
+        ORDER BY ZRTADDRESSMO.ZCREATIONDATE
+    ) AS "record_number",
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZRTADDRESSMO.ZCREATIONDATE + 978307200, 'UNIXEPOCH')) AS 'address_creation_date_utc',
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZRTADDRESSMO.ZEXPIRATIONDATE + 978307200, 'UNIXEPOCH')) AS 'address_expire_date_utc',
+    ZRTADDRESSMO.Z_PK AS "z_pk",
+
+    strftime(
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZRTADDRESSMO.ZCREATIONDATE + 978307200,
+        'unixepoch'
+    ) AS "address_creation_date_utc",
+
+    strftime(
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZRTADDRESSMO.ZEXPIRATIONDATE + 978307200,
+        'unixepoch'
+    ) AS "address_expire_date_utc",
 
     ZRTADDRESSMO.ZSUBTHOROUGHFARE || ' ' ||
-    REPLACE(ZRTADDRESSMO.ZTHOROUGHFARE, '&', 'at') || ', ' ||
+    REPLACE ( ZRTADDRESSMO.ZTHOROUGHFARE, '&', 'at' ) || ', ' ||
     ZRTADDRESSMO.ZLOCALITY || ', ' ||
     ZRTADDRESSMO.ZADMINISTRATIVEAREA || ' ' ||
     ZRTADDRESSMO.ZPOSTALCODE || ' ' ||
-    ZRTADDRESSMO.ZCOUNTRYCODE AS 'address_info',
+    ZRTADDRESSMO.ZCOUNTRYCODE AS "address_info",
 
-    ZRTMAPITEMMO.ZLATITUDE AS 'latitude',
-    ZRTMAPITEMMO.ZLONGITUDE AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(ZRTMAPITEMMO.ZLATITUDE, 6), ',', ROUND(ZRTMAPITEMMO.ZLONGITUDE, 6)))) AS 'gps_merged',
+    ZRTMAPITEMMO.ZLATITUDE AS "latitude",
+    ZRTMAPITEMMO.ZLONGITUDE AS "longitude",
+    RTRIM (
+        LTRIM (
+            CONCAT (
+                ROUND (
+                    ZRTMAPITEMMO.ZLATITUDE, 6
+                ),
+                ',',
+                ROUND (
+                    ZRTMAPITEMMO.ZLONGITUDE, 6
+                )
+            )
+        )
+    ) AS "gps_merged",
 
-    REPLACE(ZRTMAPITEMMO.ZNAME, '&', 'and') AS 'probable_place_name',
-    ZRTMAPITEMMO.ZUNCERTAINTY AS 'uncertainty',
-    'Cloud-V2.sqlite [ZRTADDRESSMO(Z_PK:' || ZRTADDRESSMO.Z_PK || ')]' AS 'data_source'
+    REPLACE ( ZRTMAPITEMMO.ZNAME, '&', 'and' ) AS "probable_place_name",
+    ZRTMAPITEMMO.ZUNCERTAINTY AS "uncertainty",
+    'Cloud-V2.sqlite [ZRTADDRESSMO(Z_PK:' || ZRTADDRESSMO.Z_PK || ')]' AS "data_source"
 
 FROM ZRTADDRESSMO
     LEFT JOIN ZRTMAPITEMMO ON ZRTADDRESSMO.ZMAPITEM = ZRTMAPITEMMO.ZADDRESS

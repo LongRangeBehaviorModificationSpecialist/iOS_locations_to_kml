@@ -6,22 +6,39 @@ def cache_encb_lte_query(
 ) -> str:
     CACHE_ENCRYPTEDB_LTE_QUERY = f"""
 SELECT
-    ROW_NUMBER() OVER() AS 'record_number',
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(Timestamp + 978307200, 'UNIXEPOCH')) AS 'timestamp_utc',
+    ROW_NUMBER() OVER ( ORDER BY Timestamp ) AS "record_number",
 
-    Latitude AS 'latitude',
-    Longitude AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(Latitude, 6), ',', ROUND(Longitude, 6)))) AS 'gps_merged',
+    strftime(
+        '%Y-%m-%dT%H:%M:%SZ',
+        Timestamp + 978307200,
+        'unixepoch'
+    ) AS "timestamp_utc",
 
-    MCC AS 'mcc',
-    MNC AS 'mnc',
-    TAC AS 'tac',
-    CI AS 'ci',
-    HorizontalAccuracy AS 'horizontal_accuracy',
-    Altitude AS 'altitude',
-    Confidence AS 'confidence',
-    'cache_encryptedB.db [Table:LteCellLocation]' AS 'data_source'
+    Latitude AS "latitude",
+    Longitude AS "longitude",
+    RTRIM (
+        LTRIM (
+            CONCAT (
+                ROUND (
+                    Latitude, 6
+                ),
+                ',',
+                ROUND (
+                    Longitude, 6
+                )
+            )
+        )
+    ) AS "gps_merged",
+
+    MCC AS "mcc",
+    MNC AS "mnc",
+    TAC AS "tac",
+    CI AS "ci",
+    HorizontalAccuracy AS "horizontal_accuracy",
+    Altitude AS "altitude",
+    Confidence AS "confidence",
+    'cache_encryptedB.db [Table:LteCellLocation]' AS "data_source"
 
 FROM
     LteCellLocation

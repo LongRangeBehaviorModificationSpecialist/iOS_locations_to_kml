@@ -16,15 +16,37 @@ def cache_sqlite_query(
 SELECT
 
     ROW_NUMBER() OVER() AS forDF,
-    ROW_NUMBER() OVER( ORDER BY ZRTCLLOCATIONMO.ZTIMESTAMP ) AS RecordNumber,
+    ROW_NUMBER() OVER ( ORDER BY ZRTCLLOCATIONMO.ZTIMESTAMP ) AS RecordNumber,
     ZRTCLLOCATIONMO.Z_PK AS ZPk,
 
-    strftime( '%Y-%m-%dT%H:%M:%SZ', datetime( ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'unixepoch' ) ) AS TimestampUtc,
-    strftime( '%Y-%m-%dT%H:%M:%S', datetime( ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200, 'unixepoch', 'localtime' ) ) AS TimestampLocal,
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200,
+        'unixepoch'
+    ) AS TimestampUtc,
+
+    strftime (
+        '%Y-%m-%dT%H:%M:%S',
+        ZRTCLLOCATIONMO.ZTIMESTAMP + 978307200,
+        'unixepoch',
+        'localtime'
+    ) AS TimestampLocal,
 
     ZRTCLLOCATIONMO.ZLATITUDE AS Latitude,
     ZRTCLLOCATIONMO.ZLONGITUDE AS Longitude,
-    RTRIM ( LTRIM ( CONCAT ( ROUND ( ZRTCLLOCATIONMO.ZLATITUDE, 6 ), ',', ROUND ( ZRTCLLOCATIONMO.ZLONGITUDE, 6 ) ) ) ) AS GpsMerged,
+    RTRIM (
+        LTRIM ( 
+            CONCAT (
+                ROUND (
+                    ZRTCLLOCATIONMO.ZLATITUDE, 6
+                ),
+                ',',
+                ROUND (
+                    ZRTCLLOCATIONMO.ZLONGITUDE, 6
+                )
+            )
+        )
+    ) AS GpsMerged,
 
     CASE ZRTCLLOCATIONMO.ZSPEED
         WHEN -1.0 THEN NULL

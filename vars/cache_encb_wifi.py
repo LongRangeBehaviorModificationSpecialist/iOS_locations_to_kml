@@ -6,30 +6,46 @@ def cache_encb_wifi_query(
     CACHE_ENCRYPTEDB_WIFI_QUERY = f"""
 SELECT
 
-    ROW_NUMBER() OVER() AS 'record_number',
+    ROW_NUMBER() OVER( ORDER BY Timestamp ) AS "record_number",
 
-    UPPER(substr(printf("%0!.12x", MAC), 1, 2) || ':' ||
-        substr(printf("%0!.12x", MAC), 3, 2) || ':' ||
-        substr(printf("%0!.12x", MAC), 5, 2) || ':' ||
-        substr(printf("%0!.12x", MAC), 7, 2) || ':' ||
-        substr(printf("%0!.12x", MAC), 9, 2) || ':' ||
-        substr(printf("%0!.12x", MAC), 11, 2)) AS 'mac_address',
+    UPPER ( substr ( printf ( '%0!.12x', MAC ), 1, 2 ) || ':' ||
+        substr ( printf ( '%0!.12x', MAC ), 3, 2 ) || ':' ||
+        substr ( printf ( '%0!.12x', MAC ), 5, 2 ) || ':' ||
+        substr ( printf ( '%0!.12x', MAC ), 7, 2 ) || ':' ||
+        substr ( printf ( '%0!.12x', MAC ), 9, 2 ) || ':' ||
+        substr ( printf ( '%0!.12x', MAC ), 11, 2 ) ) AS "mac_address",
 
     CASE Channel
         WHEN -1 THEN 'N/A [-1]'
         ELSE Channel
-    END AS 'channel',
+    END AS "channel",
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(Timestamp + 978307200, 'UNIXEPOCH')) AS 'timestamp_utc',
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        Timestamp + 978307200,
+        'unixepoch'
+    ) AS "timestamp_utc",
 
-    Latitude AS 'latitude',
-    Longitude AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(Latitude, 6), ',', ROUND(Longitude, 6)))) AS 'gps_merged',
+    Latitude AS "latitude",
+    Longitude AS "longitude",
+    RTRIM (
+        LTRIM (
+            CONCAT (
+                ROUND (
+                    Latitude, 6
+                ),
+                ',',
+                ROUND (
+                    Longitude, 6
+                )
+            )
+        )
+    ) AS "gps_merged",
 
-    HorizontalAccuracy AS 'horizontal_accuracy',
-    Altitude AS 'altitude',
-    Confidence AS 'confidence',
-    'cache_encryptedB.db [Table:WifiLocation]' AS 'data_source'
+    HorizontalAccuracy AS "horizontal_accuracy",
+    Altitude AS "altitude",
+    Confidence AS "confidence",
+    'cache_encryptedB.db [Table:WifiLocation]' AS "data_source"
 
 FROM
     WifiLocation

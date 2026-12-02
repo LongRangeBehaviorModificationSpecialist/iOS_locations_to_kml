@@ -6,19 +6,41 @@ def local_vehicle_loc_query(
 ) -> str:
     LOCAL_VEH_LOC_QUERY = f"""
 SELECT
-    ROW_NUMBER() OVER() AS 'record_number',
-    Z_PK AS 'z_pk',
 
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZDATE + 978307200, 'UNIXEPOCH')) AS 'date_time_utc',
-    strftime('%Y-%m-%dT%H:%M:%SZ', datetime(ZLOCDATE + 978307200, 'UNIXEPOCH')) AS 'location_date_utc',
+    ROW_NUMBER() OVER( ORDER BY ZDATE ) AS "record_number",
+    Z_PK AS "z_pk",
 
-    ZLOCLATITUDE AS 'latitude',
-    ZLOCLONGITUDE AS 'longitude',
-    RTRIM(LTRIM(CONCAT(ROUND(ZLOCLATITUDE, 6), ',', ROUND(ZLOCLONGITUDE, 6)))) AS 'gps_merged',
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZDATE + 978307200,
+        'unixepoch'
+    ) AS "date_time_utc",
 
-    ZLOCUNCERTAINTY AS 'location_uncertainty',
-    ZIDENTIFIER AS 'identifier',
-    'Local.sqlite [ZRTVEHICLEEVENTHISTORYMO(Z_PK:' || Z_PK || ')]' AS 'data_source'
+    strftime (
+        '%Y-%m-%dT%H:%M:%SZ',
+        ZLOCDATE + 978307200,
+        'unixepoch'
+    ) AS "location_date_utc",
+
+    ZLOCLATITUDE AS "latitude",
+    ZLOCLONGITUDE AS "longitude",
+    RTRIM (
+        LTRIM (
+            CONCAT (
+                ROUND (
+                    ZLOCLATITUDE, 6
+                ),
+                ',',
+                ROUND (
+                    ZLOCLONGITUDE, 6
+                )
+            )
+        )
+    ) AS "gps_merged",
+
+    ZLOCUNCERTAINTY AS "location_uncertainty",
+    ZIDENTIFIER AS "identifier",
+    'Local.sqlite [ZRTVEHICLEEVENTHISTORYMO(Z_PK:' || Z_PK || ')]' AS "data_source"
 
 FROM
     ZRTVEHICLEEVENTHISTORYMO

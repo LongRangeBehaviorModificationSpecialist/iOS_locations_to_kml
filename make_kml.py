@@ -19,8 +19,8 @@ from versions import (
     __last_updated__,
 )
 
-#TODO -- add option #7 for the 'ZRTLEARNEDLOCATIONOFINTERESTMO' table from Local.sqlite
-#TODO -- add option #8 for the 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO' table from Local.sqlite
+#TODO -- add option #8 for the 'ZRTLEARNEDLOCATIONOFINTERESTMO' table from Local.sqlite
+#TODO -- add option #9 for the 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO' table from Local.sqlite
 
 
 r"""
@@ -67,8 +67,9 @@ Description:
     4 = Cloud-V2.sqlite (Significant Locations, Table: 'ZRTADDRESSMO'),
     5 = Local.sqlite (Significant Location Visits, Table: 'ZRTLEARNEDLOCATIONOFINTERESTVISITMO'),
     6 = Local.sqlite (Vehicle Locations, Table: 'ZRTVEHICLEEVENTHISTORYMO'),
-    7 = [*PENDING*] Local.sqlite (Locations of Interest, Table: 'ZRTLEARNEDLOCATIONOFINTERESTMO'), or
-    8 = [*PENDING*] Local.sqlite (Locations of Interest Transitions, Table: 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO')
+    7 = healthdb_secure.sqlite (Workout Locations, Table: 'location_series_data')
+    8 = [*PENDING*] Local.sqlite (Locations of Interest, Table: 'ZRTLEARNEDLOCATIONOFINTERESTMO'), or
+    9 = [*PENDING*] Local.sqlite (Locations of Interest Transitions, Table: 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO')
 
     Valid options for the '--tz_code' parameter are:
 

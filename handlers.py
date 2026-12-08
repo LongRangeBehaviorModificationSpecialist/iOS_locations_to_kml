@@ -50,6 +50,12 @@ from vars.local_vehicle_loc import (
     local_vehicle_loc_kml_header,
     local_vehicle_loc_kml_body
 )
+from vars.healthdb_secure import (
+    healthdb_secure_query,
+    healthdb_secure_kml_header,
+    healthdb_secure_kml_body
+)
+
 
 console=Console()
 install(show_locals=True, console=console)
@@ -80,6 +86,10 @@ QUERY_BUILDERS: Dict[str, Callable[[float, float], str]] = {
         start_time,
         end_time,
     ),
+    "7": lambda start_time, end_time: healthdb_secure_query(
+        start_time,
+        end_time,
+    ),
 }
 
 
@@ -90,6 +100,7 @@ HEADER_WRITERS: Dict[str, Callable[[], str]] = {
     "4": cloud_v2_signif_loc_kml_header,
     "5": local_signif_loc_visits_kml_header,
     "6": local_vehicle_loc_kml_header,
+    "7": healthdb_secure_kml_header,
 }
 
 
@@ -179,6 +190,21 @@ ROW_EXTRACTORS: Dict[str, Callable[[pd.Series], Dict[str, Any]]] = {
         "location_uncertainty": row["location_uncertainty"],
         "identifier": row["identifier"],
         "data_source": row["data_source"],
+    },
+    "7": lambda row: {
+        "RecordNumber": row["RecordNumber"],
+        "SeriesId": row["SeriesId"],
+        "TimestampUtc": row["TimestampUtc"],
+        "TimestampLocal": row["TimestampLocal"],
+        "Latitude": row["Latitude"],
+        "Longitude": row["Longitude"],
+        "GpsMerged": row["GpsMerged"],
+        "SpeedMetersPerSec": row["SpeedMetersPerSec"],
+        "Course": row["Course"],
+        "HorizontalAccuracy": row["HorizontalAccuracy"],
+        "VerticalAccuracy": row["VerticalAccuracy"],
+        "Altitude": row["Altitude"],
+        "DataSource": row["DataSource"],
     },
 }
 
@@ -272,10 +298,26 @@ BODY_WRITERS: Dict[str, Callable[[Dict[str, Any]], str]] = {
         identifier=data["identifier"],
         data_source=data["data_source"]
     ),
+
+    "7": lambda data: healthdb_secure_kml_body(
+        record=data["RecordNumber"],
+        series_id=data["SeriesId"],
+        utc_time=data["TimestampUtc"],
+        local_time=data["TimestampLocal"],
+        latitude=data["Latitude"],
+        longitude=data["Longitude"],
+        gps_merged=data["GpsMerged"],
+        speed_meters_per_sec=data["SpeedMetersPerSec"],
+        course=data["Course"],
+        horiz_accuracy=data["HorizontalAccuracy"],
+        vert_accuracy=data["VerticalAccuracy"],
+        altitude=data["Altitude"],
+        data_source=data["DataSource"],
+    )
 }
 
 
-VALID_DB_TYPES = ("1", "2", "3", "4", "5", "6")
+VALID_DB_TYPES = ("1", "2", "3", "4", "5", "6", "7")
 
 
 def get_handlers(db_type: str) -> Dict[str, Callable]:

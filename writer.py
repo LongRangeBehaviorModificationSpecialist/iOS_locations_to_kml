@@ -93,11 +93,17 @@ def write_cache_to_kml(args: ConversionArgs) -> None:
             row_data = handlers["row"](row)
 
             # Print progress message
-            console.print(
-                f"[magenta][{Utils.get_current_time()}][grey66] Processing "
-                f"Row #: [blue]{row_data['RecordNumber']:04d} [grey66] |  "
-                f"Z_PK: [blue]{row_data['ZPk']}"
-            )
+            try:
+                console.print(
+                    f"[magenta][{Utils.get_current_time()}][grey66] Processing "
+                    f"Row #: [blue]{row_data['RecordNumber']:04d} [grey66] |  "
+                    f"Z_PK: [blue]{row_data['ZPk']}"
+                )
+            except:
+                console.print(
+                    f"[magenta][{Utils.get_current_time()}][grey66] Processing "
+                    f"Row #: [blue]{row_data['RecordNumber']:04d}"
+                )
 
             # Write KML body (handler-specific)
             kml_body = handlers["body"](row_data)

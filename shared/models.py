@@ -62,7 +62,7 @@ class ConversionArgs:
             2. If start_time is provided, it must be before end_time
             3. Source file exists
             4. Destination directory is writable
-            5. db_type is supported (1-6)
+            5. db_type is supported (1-7)
         """
 
         # --- Time Validation ---
@@ -96,10 +96,10 @@ class ConversionArgs:
             )
 
         # --- db_type Validation ---
-        if self.db_type not in ("1", "2", "3", "4", "5", "6"):
+        if self.db_type not in ("1", "2", "3", "4", "5", "6", "7"):
             raise ValueError(
                 f"Unsupported db_type: '{self.db_type}'. "
-                f"The value must be one of: 1, 2, 3, 4, 5, 6"
+                f"The value must be one of: 1, 2, 3, 4, 5, 6, 7"
             )
 
 

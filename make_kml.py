@@ -22,6 +22,12 @@ from versions import (
 #TODO -- add option #7 for the 'ZRTLEARNEDLOCATIONOFINTERESTMO' table from Local.sqlite
 #TODO -- add option #8 for the 'ZRTLEARNEDLOCATIONOFINTERESTTRANSITIONMO' table from Local.sqlite
 
+
+r"""
+python .\make_kml.py --source "G:\Proton Drive\My files\__001_MyGitHubRepos\create_kml_from_iOS_dbs\dbs\healthdb_secure.sqlite" --dest "C:\Users\mikes\Desktop" --make_csv --db_type 7 --start_time "2026-04-05 140800" --end_time "2026-04-07 144700" --tz_code "UTC"
+"""
+
+
 # Create the console object
 console = Console()
 install(show_locals=True, console=console)
@@ -122,7 +128,7 @@ Notes:
         "--db_type",
         type=str,
         required=False,
-        choices=["1", "2", "3", "4", "5", "6"],
+        choices=["1", "2", "3", "4", "5", "6", "7"],
         help="Number associated with the database/table you want to query"
     )
 

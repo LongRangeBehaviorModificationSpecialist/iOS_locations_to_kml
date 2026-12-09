@@ -1,13 +1,13 @@
 ## Introduction
 
-- This main script take data from various databases present in the iOS file system and pulls the location data and formats the data into a KML file.
+- This script parses location data from supported databases present in the iOS file system and formats the data into a KML file.
 
 ### Syntax
 
 ---
 
 ```cmd
-python.exe .\make_kml.py --source [SOURCE] --dest [DESTINATION] [--make_csv | None] --db_type [DATABASE_OPTION] --start_time "[START_TIME]" --end_time "[END_TIME]" --tz_code "[TIMEZONE]"
+python.exe .\make_kml.py --source [SOURCE] --dest [DESTINATION] [--make_csv|None] --db_type [DATABASE_OPTION] --start_time "YYYY-MM-DD HHMMSS" --end_time "YYYY-MM-DD HHMMSS" --tz_code "[TIMEZONE]"
 ```
 
 ### Script Help
@@ -26,16 +26,17 @@ python.exe .\make_kml.py --source [SOURCE] --dest [DESTINATION] [--make_csv | No
 
 - For the `--db_type` argument, use the corresponding number for the database you want to examine:
 
-  - `1` = **Cache.sqlite** (Location History),
-  - `2` = **cache_encryptedB.db** (WiFi locations),
-  - `3` = **cache_encryptedB.db** (LTE locations),
-  - `4` = **Cloud-V2.sqlite** (Significant Locations),
-  - `5` = **Local.sqlite** (Significant Location Visits), or
-  - `6` = **Local.sqlite** (Vehicle Locations)
+  - `1` = **Cache.sqlite** (Location History, Table: `ZRTCLLOCATIONMO`),
+  - `2` = **cache_encryptedB.db** (WiFi locations, Table: `WifiLocation`),
+  - `3` = **cache_encryptedB.db** (LTE locations, Table: `LteCellLocation`),
+  - `4` = **Cloud-V2.sqlite** (Significant Locations, Table: `ZRTADDRESSMO`),
+  - `5` = **Local.sqlite** (Significant Location Visits, Table: `ZRTLEARNEDLOCATIONOFINTERESTVISITMO`),
+  - `6` = **Local.sqlite** (Vehicle Locations, Table: `ZRTVEHICLEEVENTHISTORYMO`), or
+  - `7` = **healthdb_secure.sqlite** (Health Workout Locations, Table: `location_series_data`)
 
-- The `--start_time` and `--end_time` values can be given as a *string*. Enter the time using `YYYY-MM-DD HHMMSS` format (e.g., `"2026-02-02 130000"`). Enter the hours using 24-hour format.
+- The `--start_time` and `--end_time` values are given as a *string*.  Enter the time using `YYYY-MM-DD HHMMSS` format (e.g., `"2026-02-02 130000"`).  Enter the hours using 24-hour format.
 
-- For the `--tz_code` argument, use the values listed below to indicate the time zone of the `--start_time` and `--end_time` values. Use double quotes around the values (e.g., `--tz_code "ET"`):
+- For the `--tz_code` argument, use the values listed below to indicate the time zone of the `--start_time` and `--end_time` values.  Use double quotes around the values (e.g., `--tz_code "ET"`):
 
   - `ET`  = America/New_York
   - `CT`  = America/Chicago

@@ -56,7 +56,7 @@ Description:
     file specified in the '--db_type' option.
 
     The '--start_time' and '--end_time' values must be given as a string
-    using the following format: "YYYY-MM-DD HHMMSS". (Enclose data in quotes.)
+    using the following format: 'YYYY-MM-DD HHMMSS' (Enclose data in quotes).
 
     The databases and tables (for the 'db_type' option) with location
     information are listed below
@@ -73,14 +73,14 @@ Description:
 
     Valid options for the '--tz_code' parameter are:
 
-    "ET"  = "America/New_York"
-    "CT"  = "America/Chicago"
-    "MT"  = "America/Denver"
-    "AZ"  = "America/Phoenix" (no DST)
-    "PT"  = "America/Los_Angeles"
-    "AKT" = "America/Anchorage"
-    "HT"  = "Pacific/Honolulu"
-    "UTC" = UTC timezone
+    'ET'  = 'America/New_York'
+    'CT'  = 'America/Chicago'
+    'MT'  = 'America/Denver'
+    'AZ'  = 'America/Phoenix' (no DST)
+    'PT'  = 'America/Los_Angeles'
+    'AKT' = 'America/Anchorage'
+    'HT'  = 'Pacific/Honolulu'
+    'UTC' = UTC timezone
 
 URL:
     github.com/LongRangeBehaviorModificationSpecialist/ios_locations_to_kml
